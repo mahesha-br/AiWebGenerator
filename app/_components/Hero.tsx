@@ -1,6 +1,19 @@
 import { Button } from '@/components/ui/button'
-import { ArrowUp, ImagePlus } from 'lucide-react'
+import { ArrowUp, ImagePlus, Key, LayoutDashboard } from 'lucide-react'
 import React from 'react'
+
+const suggestion=[
+    {
+        label:'Dashboard',
+        prompt:'Create an analytics dashboard to track customers and revenue data for aSaaS',
+        icon:LayoutDashboard
+    },
+    {
+        label:'SignUP From',
+        prompt:'Create a modern sign up form with email/password fields,Google and Github login option,and terms Checkboxg ',
+        icon:Key
+    }
+]
 
 function Hero() {
   return (
