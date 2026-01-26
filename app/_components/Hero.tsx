@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button'
+import { ArrowUp, ImagePlus } from 'lucide-react'
 import React from 'react'
 
 function Hero() {
@@ -8,6 +10,16 @@ function Hero() {
      <p className='mt-2 text-xl text-gray-500'>Generate, Edit and explore design with AI,export code as well</p>
 
       {/* input box */}
+      <div className='w-full max-w-xl p-5 border mt-5 rounded-2xl'>
+        <textarea placeholder='Describe your page design'
+        className='w-full h-24 focus:outline-none focus:ring-0 resize-none'/>
+
+        <div className='flex justify-between items-center'>
+        <Button variant={'ghost'} ><ImagePlus/></Button>
+        <Button><ArrowUp/></Button>
+      </div>
+      </div>
+      
 
 
       {/* suggestion  list */}
