@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button'
 import { ArrowUp, HomeIcon, ImagePlus, Key, LayoutDashboard, User } from 'lucide-react'
 import React from 'react'
 
-const suggestion=[
+const suggestions=[
     {
         label:'Dashboard',
         prompt:'Create an analytics dashboard to track customers and revenue data for aSaaS',
@@ -47,6 +47,13 @@ function Hero() {
 
 
       {/* suggestion  list */}
+      <div className='mt-4 flex gap-3'>
+        {suggestions.map((suggestion,index)=>(
+         <Button key={index} variant={'outline'}>
+          <suggestion.icon/>
+          {suggestion.label}</Button>
+        ))}
+      </div>
     </div>
   )
 }
