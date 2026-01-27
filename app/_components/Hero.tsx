@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { ArrowUp, HomeIcon, ImagePlus, Key, LayoutDashboard, User } from 'lucide-react'
-import React from 'react'
+import React, { useState } from 'react'
 
 const suggestions=[
     {
@@ -27,6 +27,9 @@ const suggestions=[
 ]
 
 function Hero() {
+
+  const [userInput,setUserInput]=useState<string>();
+
   return (
     <div className='flex flex-col items-center h-[80vh] justify-center'>
       {/* Header & description */}
@@ -36,6 +39,8 @@ function Hero() {
       {/* input box */}
       <div className='w-full max-w-xl p-5 border mt-5 rounded-2xl'>
         <textarea placeholder='Describe your page design'
+        value={userInput}
+        onChange={(event)=>setUserInput(event.target.value)}
         className='w-full h-24 focus:outline-none focus:ring-0 resize-none'/>
 
         <div className='flex justify-between items-center'>
