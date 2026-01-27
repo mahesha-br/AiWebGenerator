@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from '@/components/ui/button'
 import { ArrowUp, HomeIcon, ImagePlus, Key, LayoutDashboard, User } from 'lucide-react'
 import React, { useState } from 'react'
@@ -5,22 +7,22 @@ import React, { useState } from 'react'
 const suggestions=[
     {
         label:'Dashboard',
-        prompt:'Create an analytics dashboard to track customers and revenue data for aSaaS',
+        prompt:'Create an analytics dashboard to track customers and revenue data for aSaaS .',
         icon:LayoutDashboard
     },
     {
         label:'SignUP From',
-        prompt:'Create a modern sign up form with email/password fields,Google and Github login option,and terms Checkboxg ',
+        prompt:'Create a modern sign up form with email/password fields,Google and Github login option,and terms Checkbox .',
         icon:Key
     },
     {
       label:'Hero',
-        prompt:'Create a modern header and centerd hero section for a productivity SaaS.include a badge for announcement,a title with a subtle with a subtle gradient effect',
+        prompt:'Create a modern header and centerd hero section for a productivity SaaS.include a badge for announcement,a title with a subtle with a subtle gradient effect subtitle,CTA,small social proof and an image .',
         icon:HomeIcon
     },
     {
       label:'User Profile Card',
-        prompt:'Create a modern user profile card component for a social media website ',
+        prompt:'Create a modern user profile card component for a social media website .',
         icon:User
     }
 
@@ -37,7 +39,7 @@ function Hero() {
      <p className='mt-2 text-xl text-gray-500'>Generate, Edit and explore design with AI,export code as well</p>
 
       {/* input box */}
-      <div className='w-full max-w-xl p-5 border mt-5 rounded-2xl'>
+      <div className='w-full max-w-2xl p-5 border mt-5 rounded-2xl'>
         <textarea placeholder='Describe your page design'
         value={userInput}
         onChange={(event)=>setUserInput(event.target.value)}
@@ -54,7 +56,9 @@ function Hero() {
       {/* suggestion  list */}
       <div className='mt-4 flex gap-3'>
         {suggestions.map((suggestion,index)=>(
-         <Button key={index} variant={'outline'}>
+         <Button key={index} variant={'outline'}
+          onClick={()=>setUserInput(suggestion.prompt)}
+          >
           <suggestion.icon/>
           {suggestion.label}</Button>
         ))}
