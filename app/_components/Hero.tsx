@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { ArrowUp, ImagePlus, Key, LayoutDashboard } from 'lucide-react'
+import { ArrowUp, HomeIcon, ImagePlus, Key, LayoutDashboard, User } from 'lucide-react'
 import React from 'react'
 
 const suggestion=[
@@ -12,7 +12,18 @@ const suggestion=[
         label:'SignUP From',
         prompt:'Create a modern sign up form with email/password fields,Google and Github login option,and terms Checkboxg ',
         icon:Key
+    },
+    {
+      label:'Hero',
+        prompt:'Create a modern header and centerd hero section for a productivity SaaS.include a badge for announcement,a title with a subtle with a subtle gradient effect',
+        icon:HomeIcon
+    },
+    {
+      label:'User Profile Card',
+        prompt:'Create a modern user profile card component for a social media website ',
+        icon:User
     }
+
 ]
 
 function Hero() {
