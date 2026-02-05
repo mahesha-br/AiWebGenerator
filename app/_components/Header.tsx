@@ -2,6 +2,7 @@ import React from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'lucide-react'
+import { SignInButton } from '@clerk/nextjs'
 
 const MenuOptions=[{
     name:'Pricing',
@@ -27,7 +28,9 @@ function Header() {
         ))}
       </div>
       <div>
+        <SignInButton mode='modal'>
         <Button>Get Started <ArrowRight/></Button>
+        </SignInButton>
       </div>
     </div>
   )
