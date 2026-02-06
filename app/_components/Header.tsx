@@ -10,7 +10,7 @@ const MenuOptions=[{
 },
 {
     name:'Contact us',
-    payh:''
+    payh:'/contact-us'
 }
 ]
 
