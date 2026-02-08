@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'lucide-react'
 import { SignInButton, UserButton, useUser } from '@clerk/nextjs'
+import { ModeToggle } from '@/components/ModeToggle'
 
 const MenuOptions = [{
   name: 'Pricing',
@@ -33,13 +34,17 @@ function Header() {
       <div>
         {isSignedIn ? (
           <div className='flex gap-2 items-center'>
+            <ModeToggle />
             <Button variant={'outline'} onClick={() => window.location.href = '/dashboard'}>Dashboard</Button>
             <UserButton />
           </div>
         ) : (
-          <SignInButton mode='modal' forceRedirectUrl={'/dashboard'}>
-            <Button>Get Started <ArrowRight /></Button>
-          </SignInButton>
+          <div className='flex gap-2 items-center'>
+            <ModeToggle />
+            <SignInButton mode='modal' forceRedirectUrl={'/dashboard'}>
+              <Button>Get Started <ArrowRight /></Button>
+            </SignInButton>
+          </div>
         )}
       </div>
     </div>
