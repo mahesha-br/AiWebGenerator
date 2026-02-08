@@ -28,7 +28,7 @@ function Header() {
         ))}
       </div>
       <div>
-        <SignInButton mode='modal'>
+        <SignInButton mode='modal'forceRedirectUrl={'/workspace'}>
         <Button>Get Started <ArrowRight/></Button>
         </SignInButton>
       </div>
