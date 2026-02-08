@@ -9,16 +9,28 @@ function Provider({
     children: React.ReactNode;
 }>) {
 
-    const { user } = useUser();
+    const { user, isLoaded, isSignedIn } = useUser();
+
     useEffect(() => {
-        user && CreateNewUser();
-    }, [user])
+        if (isLoaded && isSignedIn && user) {
+            console.log("Provider: User loaded and signed in, checking/creating user...");
+            CreateNewUser();
+        } else {
+            console.log("Provider: User not ready yet. isLoaded:", isLoaded, "isSignedIn:", isSignedIn);
+        }
+    }, [user, isLoaded, isSignedIn])
 
     const CreateNewUser = async () => {
-        const result = await axios.post('/api/users', {
-
-        })
-        console.log(result.data)
+        console.log("CreateNewUser: API call started for", user?.primaryEmailAddress?.emailAddress);
+        try {
+            const result = await axios.post('/api/users', {
+                user: user
+            })
+            console.log("CreateNewUser: API call success", result.data)
+        } catch (error) {
+            console.log("Error creating user:", error)
+            // If network is suspended, this will catch the error and prevent crash
+        }
     }
     return (
         <div>
