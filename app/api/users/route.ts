@@ -1,7 +1,6 @@
 import { usersTable } from "@/config/schema";
 import { currentUser } from "@clerk/nextjs/server";
 import { eq } from "drizzle-orm";
-import { AwardIcon, User2Icon } from "lucide-react";
 import { NextRequest, NextResponse } from "next/server";
 import db from '@/config/db'
 
