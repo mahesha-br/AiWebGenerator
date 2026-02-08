@@ -1,7 +1,7 @@
 import { usersTable } from "@/config/schema";
 import { currentUser } from "@clerk/nextjs/server";
 import { eq } from "drizzle-orm";
-import { AwardIcon } from "lucide-react";
+import { AwardIcon, User2Icon } from "lucide-react";
 import { NextRequest, NextResponse } from "next/server";
 import db from '@/config/db'
 
@@ -15,8 +15,14 @@ export async function POST(req:NextRequest) {
 
     //if not insert new user
 
-    
+    if(userResult?.length==0)
+    {
+        const result=await db.insert(usersTable).values({
+            name:user?.fullName??'NA',
+            email:user?.primaryEmailAddress?.emailAddress??''
+        })
+    }
 
 
-    return NextResponse.json({})
+    return NextResponse.json({user})
 }
