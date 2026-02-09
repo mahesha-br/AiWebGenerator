@@ -35,13 +35,13 @@ function Header() {
         {isSignedIn ? (
           <div className='flex gap-2 items-center'>
             <ModeToggle />
-            <Button variant={'outline'} onClick={() => window.location.href = '/dashboard'}>Dashboard</Button>
+            <Button variant={'outline'} onClick={() => window.location.href = '/workspace'}>Workspace</Button>
             <UserButton />
           </div>
         ) : (
           <div className='flex gap-2 items-center'>
             <ModeToggle />
-            <SignInButton mode='modal' forceRedirectUrl={'/dashboard'}>
+            <SignInButton mode='modal' forceRedirectUrl={'/workspace'}>
               <Button>Get Started <ArrowRight /></Button>
             </SignInButton>
           </div>

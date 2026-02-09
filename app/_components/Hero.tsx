@@ -49,9 +49,9 @@ function Hero() {
         <div className='flex justify-between items-center'>
           <Button variant={'ghost'} ><ImagePlus /></Button>
           {isSignedIn ? (
-            <Button disabled={!userInput} onClick={() => window.location.href = '/dashboard'}><ArrowUp /></Button>
+            <Button disabled={!userInput} onClick={() => window.location.href = '/workspace'}><ArrowUp /></Button>
           ) : (
-            <SignInButton mode='modal' forceRedirectUrl={'/dashboard'}>
+            <SignInButton mode='modal' forceRedirectUrl={'/workspace'}>
               <Button disabled={!userInput}><ArrowUp /></Button>
             </SignInButton>
           )}
