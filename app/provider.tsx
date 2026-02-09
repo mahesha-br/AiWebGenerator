@@ -1,7 +1,8 @@
 'use client'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useUser } from '@clerk/nextjs';
+import { UserDetailContext } from './context/UserDetailContext';
 
 function Provider({
     children,
@@ -10,6 +11,7 @@ function Provider({
 }>) {
 
     const { user, isLoaded, isSignedIn } = useUser();
+    const [userDetail, setUserDetail] = useState<any>(null);
 
     useEffect(() => {
         if (isLoaded && isSignedIn && user) {
@@ -27,15 +29,18 @@ function Provider({
                 user: user
             })
             console.log("CreateNewUser: API call success", result.data)
+            setUserDetail(result.data);
         } catch (error) {
             console.log("Error creating user:", error)
             // If network is suspended, this will catch the error and prevent crash
         }
     }
     return (
-        <div>
-            {children}
-        </div>
+        <UserDetailContext.Provider value={{ userDetail, setUserDetail }}>
+            <div>
+                {children}
+            </div>
+        </UserDetailContext.Provider>
     )
 }
 
