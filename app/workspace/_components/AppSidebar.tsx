@@ -1,11 +1,20 @@
-import React from 'react'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+} from "@/components/ui/sidebar"
 
-function AppSidebar() {
+export function AppSidebar() {
   return (
-    <div>
-      AppSide bar
-    </div>
+    <Sidebar>
+      <SidebarHeader />
+      <SidebarContent>
+        <SidebarGroup />
+        <SidebarGroup />
+      </SidebarContent>
+      <SidebarFooter />
+    </Sidebar>
   )
 }
-
-export default AppSidebar

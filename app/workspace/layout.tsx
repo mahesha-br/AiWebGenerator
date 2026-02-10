@@ -1,6 +1,8 @@
 import React from 'react'
 import Header from '../_components/Header';
 import { SidebarProvider } from '@/components/ui/sidebar';
+import { AppSidebar } from './_components/AppSidebar';
+
 
 function WorkspaceLayout({
     children,
@@ -9,6 +11,7 @@ function WorkspaceLayout({
 }>) {
     return (
         <SidebarProvider>
+            <AppSidebar />
             <div>{children}</div>
         </SidebarProvider>
     )
