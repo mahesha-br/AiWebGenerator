@@ -2,6 +2,7 @@ import React from 'react'
 import Header from '../_components/Header';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from './_components/AppSidebar';
+import AppHeader from './_components/AppHeader';
 
 
 function WorkspaceLayout({
@@ -12,7 +13,9 @@ function WorkspaceLayout({
     return (
         <SidebarProvider>
             <AppSidebar />
-            <div>{children}</div>
+            <div className='w-full'>
+                <AppHeader />
+                {children}</div>
         </SidebarProvider>
     )
 }
