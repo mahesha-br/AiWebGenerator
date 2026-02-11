@@ -36,7 +36,11 @@ export function AppSidebar() {
         </SidebarGroup>
         <SidebarGroup />
       </SidebarContent>
-      <SidebarFooter />
+      <SidebarFooter>
+         <div>
+          <h2>Remaining Credits <span className='font-bold'>2</span></h2>
+         </div>
+      </SidebarFooter>
     </Sidebar>
   )
 }
