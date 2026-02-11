@@ -40,14 +40,15 @@ export function AppSidebar() {
         </SidebarGroup>
         <SidebarGroup />
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className='p-2'>
         <div className='p-3 border rounded-xl space-y-3 bg-secondary'>
           <h2 className='flex justify-between items-center'>Remaining Credits <span className='font-bold'>{userDetail?.Credits}</span></h2>
           <Progress value={33} />
           <Button className='w-full'>Upgrade to Unlimited</Button>
         </div>
-        <div>
+        <div className='flex items-center gap-2'>
           <UserButton />
+          <Button variant={"ghost"}>Settings</Button>
         </div>
       </SidebarFooter>
     </Sidebar>
