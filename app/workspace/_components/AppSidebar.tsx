@@ -31,7 +31,7 @@ export function AppSidebar() {
         <SidebarGroup >
           <SidebarGroupLabel>Projects</SidebarGroupLabel>
           {projectList.length==0 && 
-          <h2>NoProject Found</h2>
+          <h2 className='text-sm px-2 text-gray-500'>No Project Found</h2>
           }
         </SidebarGroup>
         <SidebarGroup />
