@@ -1,16 +1,20 @@
+'use client'
 import Image from 'next/image'
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupLabel,
   SidebarHeader,
 } from "@/components/ui/sidebar"
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
+import React, { useState } from 'react'
 
 
 export function AppSidebar() {
+  const [projectList,setProjectList]=useState([]);
   return (
     <Sidebar>
       <SidebarHeader className="">
@@ -23,8 +27,13 @@ export function AppSidebar() {
         </Link>
       </SidebarHeader>
 
-      <SidebarContent>
-        <SidebarGroup />
+      <SidebarContent className='p-2'>
+        <SidebarGroup >
+          <SidebarGroupLabel>Projects</SidebarGroupLabel>
+          {projectList.length==0 && 
+          <h2>NoProject Found</h2>
+          }
+        </SidebarGroup>
         <SidebarGroup />
       </SidebarContent>
       <SidebarFooter />
