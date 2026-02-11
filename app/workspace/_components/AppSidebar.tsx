@@ -13,6 +13,7 @@ import Link from 'next/link'
 import React, { useContext, useState } from 'react'
 import { UserDetailContext } from '@/app/context/UserDetailContext'
 import { Progress } from '@/components/ui/progress'
+import { UserButton } from '@clerk/nextjs'
 
 
 export function AppSidebar() {
@@ -44,6 +45,9 @@ export function AppSidebar() {
           <h2 className='flex justify-between items-center'>Remaining Credits <span className='font-bold'>{userDetail?.Credits}</span></h2>
           <Progress value={33} />
           <Button className='w-full'>Upgrade to Unlimited</Button>
+        </div>
+        <div>
+          <UserButton />
         </div>
       </SidebarFooter>
     </Sidebar>
