@@ -10,11 +10,13 @@ import {
 } from "@/components/ui/sidebar"
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
+import { UserDetailContext } from '@/app/context/UserDetailContext'
 
 
 export function AppSidebar() {
-  const [projectList,setProjectList]=useState([]);
+  const [projectList, setProjectList] = useState([]);
+  const { userDetail, setUserDetail } = useContext(UserDetailContext);
   return (
     <Sidebar>
       <SidebarHeader className="">
@@ -30,16 +32,16 @@ export function AppSidebar() {
       <SidebarContent className='p-2'>
         <SidebarGroup >
           <SidebarGroupLabel>Projects</SidebarGroupLabel>
-          {projectList.length==0 && 
-          <h2 className='text-sm px-2 text-gray-500'>No Project Found</h2>
+          {projectList.length == 0 &&
+            <h2 className='text-sm px-2 text-gray-500'>No Project Found</h2>
           }
         </SidebarGroup>
         <SidebarGroup />
       </SidebarContent>
       <SidebarFooter>
-         <div>
-          <h2>Remaining Credits <span className='font-bold'>2</span></h2>
-         </div>
+        <div>
+          <h2>Remaining Credits <span className='font-bold'>{userDetail?.Credits}</span></h2>
+        </div>
       </SidebarFooter>
     </Sidebar>
   )
