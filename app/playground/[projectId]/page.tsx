@@ -14,7 +14,7 @@ function Playground() {
         {/* website design section */}
         <WebsiteDesign />
         {/* setting section */}
-        <ElementSettingSection/>
+        {/* <ElementSettingSection/> */}
       </div>
     </div>
   )
