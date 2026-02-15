@@ -1,7 +1,7 @@
 import db from "@/config/db";
 import { chatTable, frameTable, projectTable } from "@/config/schema";
 import { currentUser } from "@clerk/nextjs/server";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req:NextRequest){
     const {projectId,frameId,messages}=await req.json();
@@ -27,5 +27,7 @@ export async function POST(req:NextRequest){
         createdBy:user?.primaryEmailAddress?.emailAddress
     })
 
-
+return NextResponse.json({
+    projectId,frameId,messages
+})
 }
