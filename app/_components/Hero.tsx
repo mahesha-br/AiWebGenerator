@@ -3,7 +3,8 @@
 import { Button } from '@/components/ui/button'
 import { SignInButton, useUser } from '@clerk/nextjs'
 import axios from 'axios'
-import { ArrowUp, HomeIcon, ImagePlus, Key, LayoutDashboard, User } from 'lucide-react'
+import { ArrowUp, HomeIcon, ImagePlus, Key, LayoutDashboard, Loader2Icon, User } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 import { toast } from 'sonner'
 import { v4 as uuidv4 } from 'uuid';
@@ -37,11 +38,14 @@ const suggestions = [
 function Hero() {
   const { isSignedIn } = useUser();
   const [userInput, setUserInput] = useState<string>();
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
 
   const CreateNewProject = async () => {
+    setLoading(true);
     const projectId = uuidv4();
-    const frameId = gradientRandomFrameNunber();
+    const frameId = gradientRandomFrameNumber();
     const messages = [
       {
         role: 'user',
@@ -52,17 +56,20 @@ function Hero() {
       const result = await axios.post('/api/projects', {
         projectId: projectId,
         frameId: frameId,
-        message: messages
+        messages: messages
 
       });
       console.log(result.data);
       toast.success("Project Created Successfully");
 
       //Navigate to playGround
+      router.push(`/playground/${projectId}?frameId=${frameId}`)
+      setLoading(false);
 
     } catch (error) {
-      toast.error("Internal Sever Error");
+      toast.error("Internal Server Error");
       console.log(error);
+      setLoading(false);
     }
   }
 
@@ -81,13 +88,9 @@ function Hero() {
 
         <div className='flex justify-between items-center'>
           <Button variant={'ghost'} ><ImagePlus /></Button>
-          {isSignedIn ? (
-            <Button disabled={!userInput} onClick={() => window.location.href = '/workspace'}><ArrowUp /></Button>
-          ) : (
-
-            <Button disabled={!userInput}><ArrowUp /></Button>
-
-          )}
+          <Button disabled={!userInput || loading} onClick={CreateNewProject}>
+            {loading ? <Loader2Icon className='animate-spin' /> : <ArrowUp />}
+          </Button>
         </div>
       </div>
 
@@ -110,7 +113,7 @@ function Hero() {
 export default Hero
 
 
-const gradientRandomFrameNunber = () => {
+const gradientRandomFrameNumber = () => {
   const num = Math.floor(Math.random() * 10000)
   return num;
 }
