@@ -2,8 +2,11 @@
 
 import { Button } from '@/components/ui/button'
 import { SignInButton, useUser } from '@clerk/nextjs'
+import axios from 'axios'
 import { ArrowUp, HomeIcon, ImagePlus, Key, LayoutDashboard, User } from 'lucide-react'
 import React, { useState } from 'react'
+import { toast } from 'sonner'
+import { v4 as uuidv4 } from 'uuid';
 
 const suggestions = [
   {
@@ -29,9 +32,39 @@ const suggestions = [
 
 ]
 
+
+
 function Hero() {
   const { isSignedIn } = useUser();
   const [userInput, setUserInput] = useState<string>();
+
+
+  const CreateNewProject = async () => {
+    const projectId = uuidv4();
+    const frameId = gradientRandomFrameNunber();
+    const messages = [
+      {
+        role: 'user',
+        content: userInput
+      }
+    ]
+    try {
+      const result = await axios.post('/api/projects', {
+        projectId: projectId,
+        frameId: frameId,
+        message: messages
+
+      });
+      console.log(result.data);
+      toast.success("Project Created Successfully");
+
+      //Navigate to playGround
+
+    } catch (error) {
+      toast.error("Internal Sever Error");
+      console.log(error);
+    }
+  }
 
   return (
     <div className='flex flex-col items-center h-[80vh] justify-center'>
@@ -51,9 +84,9 @@ function Hero() {
           {isSignedIn ? (
             <Button disabled={!userInput} onClick={() => window.location.href = '/workspace'}><ArrowUp /></Button>
           ) : (
-            <SignInButton mode='modal' forceRedirectUrl={'/workspace'}>
-              <Button disabled={!userInput}><ArrowUp /></Button>
-            </SignInButton>
+
+            <Button disabled={!userInput}><ArrowUp /></Button>
+
           )}
         </div>
       </div>
@@ -75,3 +108,9 @@ function Hero() {
 }
 
 export default Hero
+
+
+const gradientRandomFrameNunber = () => {
+  const num = Math.floor(Math.random() * 10000)
+  return num;
+}
