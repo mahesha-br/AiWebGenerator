@@ -10,7 +10,7 @@ export const usersTable = pgTable("users", {
 
 export const projectTable = pgTable("projects", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  projectId: varchar({ length: 255 }),
+  projectId: varchar({ length: 255 }).notNull().unique(),
   createdBy: varchar({ length: 255 }).references(() => usersTable.email),
   createdOn: timestamp().defaultNow(),
 })
