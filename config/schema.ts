@@ -1,4 +1,5 @@
-import { integer, pgTable, varchar, timestamp } from "drizzle-orm/pg-core";
+import { integer, pgTable, varchar, timestamp, json } from "drizzle-orm/pg-core";
+
 
 export const usersTable = pgTable("users", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
@@ -14,9 +15,16 @@ export const projectTable = pgTable("projects", {
   createdOn: timestamp().defaultNow(),
 })
 
-export const frameTable=pgTable('frames',{
-    id: integer().primaryKey().generatedAlwaysAsIdentity(),
-    frameId:varchar(),
-    projectId:varchar().references(()=>projectTable.projectId),
-    createdOn:timestamp().defaultNow()
-})
+export const frameTable = pgTable("frames", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  frameId: varchar({ length: 255 }),
+  projectId: varchar({ length: 255 }).references(() => projectTable.projectId),
+  createdOn: timestamp().defaultNow(),
+});
+
+export const chatTable = pgTable("chats", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  chatMessage: json(),
+  createdBy: varchar({ length: 255 }).references(() => usersTable.email),
+  createdOn: timestamp().defaultNow(),
+});
