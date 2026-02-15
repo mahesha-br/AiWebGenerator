@@ -14,3 +14,9 @@ export const projectTable = pgTable("projects", {
   createdOn: timestamp().defaultNow(),
 })
 
+export const frameTable=pgTable('frames',{
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    frameId:varchar(),
+    projectId:varchar().references(()=>projectTable.projectId),
+    createdOn:timestamp().defaultNow()
+})
