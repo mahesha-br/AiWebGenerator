@@ -1,11 +1,11 @@
 import React from 'react'
 
 function ElementSettingSection() {
-    return (
-        <div className='w-96 shadow'>
-            elementSettingsSection
-        </div>
-    )
+  return (
+    <div>
+      elementSettingsSectionS
+    </div>
+  )
 }
 
 export default ElementSettingSection
