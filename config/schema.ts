@@ -18,6 +18,7 @@ export const projectTable = pgTable("projects", {
 export const frameTable = pgTable("frames", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   frameId: varchar({ length: 255 }),
+  designCode:varchar(),
   projectId: varchar({ length: 255 }).references(() => projectTable.projectId),
   createdOn: timestamp().defaultNow(),
 });
@@ -25,6 +26,7 @@ export const frameTable = pgTable("frames", {
 export const chatTable = pgTable("chats", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   chatMessage: json(),
+  frameId:varchar().references(()=>frameTable.frameId),
   createdBy: varchar({ length: 255 }).references(() => usersTable.email),
   createdOn: timestamp().defaultNow(),
 });
