@@ -1,5 +1,5 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import axios from 'axios'
 import PlaygroundHeader from '../_components/PlaygroundHeader'
 import ChatSection from '../_components/ChatSection'
@@ -7,10 +7,23 @@ import WebsiteDesign from '../_components/WebsiteDesign'
 import ElementSettingSection from '../_components/ElementSettingSection'
 import { useParams, useSearchParams } from 'next/navigation'
 
+export type Frame={
+  projectId:string,
+  frameId:string,
+  designCode:string,
+  chatMessages:Messages[]
+}
+export type Messages={
+  role:string,
+  content:string
+}
+
+
 function Playground() {
   const { projectId } = useParams();
   const params = useSearchParams();
   const frameId = params.get('frameId');
+  const [frameDetail,setFrameDetail]=useState<Frame>();
 
   useEffect(() => {
     if (frameId && projectId) {
@@ -27,6 +40,8 @@ function Playground() {
         }
       });
       console.log(result.data);
+      setFrameDetail(result.data)
+
     } catch (error) {
       console.error("Error fetching frame details:", error);
     }
@@ -37,7 +52,7 @@ function Playground() {
       <PlaygroundHeader />
       <div className='flex'>
         {/* Chatarea section */}
-        <ChatSection />
+        <ChatSection messages={frameDetail?.chatMessages??[]}/>
 
         {/* website design section */}
         <WebsiteDesign />

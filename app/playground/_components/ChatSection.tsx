@@ -1,6 +1,11 @@
 import React from 'react'
+import { Messages } from '../[projectId]/page'
 
-function ChatSection() {
+type Props={
+    messages:Messages[]
+}
+
+function ChatSection({messages}:Props) {
     return (
         <div className='w-96 shadow h-[91vh] p-4'>
             Chat Section
