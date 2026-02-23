@@ -46,13 +46,16 @@ function Playground() {
       console.error("Error fetching frame details:", error);
     }
   }
+  const SendMessage=(userInput:string)=>{
+    
+  }
 
   return (
     <div>
       <PlaygroundHeader />
       <div className='flex'>
         {/* Chatarea section */}
-        <ChatSection messages={frameDetail?.chatMessages??[]}/>
+        <ChatSection messages={frameDetail?.chatMessages??[]} onSend={(input:string)=>SendMessage(input)}/>
 
         {/* website design section */}
         <WebsiteDesign />
