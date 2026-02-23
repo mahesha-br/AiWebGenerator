@@ -44,7 +44,7 @@ function ChatSection({messages,onSend}:Props) {
                 className='flex-1 resize-none border rounded-lg px-3 py-2 focus:outline-none focus:ring-2' placeholder='Describe your website design idea'
                 onChange={(event)=>setInput(event.target.value)}
                 />
-                <Button> <ArrowUp/> </Button>
+                <Button onClick={handleSend}> <ArrowUp/> </Button>
 
             </div>
 

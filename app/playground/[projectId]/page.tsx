@@ -7,15 +7,15 @@ import WebsiteDesign from '../_components/WebsiteDesign'
 import ElementSettingSection from '../_components/ElementSettingSection'
 import { useParams, useSearchParams } from 'next/navigation'
 
-export type Frame={
-  projectId:string,
-  frameId:string,
-  designCode:string,
-  chatMessages:Messages[]
+export type Frame = {
+  projectId: string,
+  frameId: string,
+  designCode: string,
+  chatMessages: Messages[]
 }
-export type Messages={
-  role:string,
-  content:string
+export type Messages = {
+  role: string,
+  content: string
 }
 
 
@@ -23,7 +23,10 @@ function Playground() {
   const { projectId } = useParams();
   const params = useSearchParams();
   const frameId = params.get('frameId');
-  const [frameDetail,setFrameDetail]=useState<Frame>();
+  const [frameDetail, setFrameDetail] = useState<Frame>();
+  const [loading, setLoading] = useState(false);
+  const [messages, setMessages] = useState<Messages[]>([]);
+  const [generatedCode, setGeneratedCode] = useState<string>("")
 
   useEffect(() => {
     if (frameId && projectId) {
@@ -46,8 +49,64 @@ function Playground() {
       console.error("Error fetching frame details:", error);
     }
   }
-  const SendMessage=(userInput:string)=>{
-    
+  const SendMessage = async (userInput: string) => {
+    setLoading(true);
+
+    //add user messages to chat
+    setMessages((prev: any) => [
+      ...prev,
+      { role: 'user', content: userInput }
+    ])
+    const result = await fetch('/api/ai-model', {
+      method: 'POST',
+      body: JSON.stringify({
+        messages: [{ role: "user", content: userInput }]//pass prompt
+      })
+    });
+    const reader = result.body?.getReader();
+    const decoder = new TextDecoder();
+
+    let aiResponse = '';
+    let isCode = false;
+
+    while (true) {
+      //@ts-ignore
+      const { done, value } = await reader?.read();
+      if (done) break;
+      const chunk = decoder.decode(value, { stream: true });
+      aiResponse += chunk;
+      console.log("Stream chunk:", chunk);
+    }
+
+    console.log("Final AI Response:", aiResponse);
+
+    // Process the final response
+    const hasHtmlBlock = aiResponse.includes('```html');
+
+    if (hasHtmlBlock) {
+      // Extract everything between ```html and ```
+      const startIndex = aiResponse.indexOf('```html') + 7;
+      let extractedCode = aiResponse.slice(startIndex);
+
+      const endIndex = extractedCode.lastIndexOf('```');
+      if (endIndex !== -1) {
+        extractedCode = extractedCode.slice(0, endIndex);
+      }
+
+      // Update states
+      setGeneratedCode(extractedCode.trim());
+      setMessages((prev: any) => [
+        ...prev,
+        { role: 'assistant', content: 'your code is ready!' }
+      ]);
+    } else {
+      setMessages((prev: any) => [
+        ...prev,
+        { role: 'assistant', content: aiResponse }
+      ]);
+    }
+
+    setLoading(false);
   }
 
   return (
@@ -55,7 +114,7 @@ function Playground() {
       <PlaygroundHeader />
       <div className='flex'>
         {/* Chatarea section */}
-        <ChatSection messages={frameDetail?.chatMessages??[]} onSend={(input:string)=>SendMessage(input)}/>
+        <ChatSection messages={messages ?? []} onSend={(input: string) => SendMessage(input)} />
 
         {/* website design section */}
         <WebsiteDesign />
