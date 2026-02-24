@@ -52,61 +52,68 @@ function Playground() {
   const SendMessage = async (userInput: string) => {
     setLoading(true);
 
+    const newUserMessage = { role: 'user', content: userInput };
+    const updatedMessages = [...messages, newUserMessage];
+
     //add user messages to chat
-    setMessages((prev: any) => [
-      ...prev,
-      { role: 'user', content: userInput }
-    ])
-    const result = await fetch('/api/ai-model', {
-      method: 'POST',
-      body: JSON.stringify({
-        messages: [{ role: "user", content: userInput }]//pass prompt
-      })
-    });
-    const reader = result.body?.getReader();
-    const decoder = new TextDecoder();
+    setMessages(updatedMessages);
 
-    let aiResponse = '';
-    let isCode = false;
+    try {
+      const result = await fetch('/api/ai-model', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          messages: updatedMessages // pass full conversation history
+        })
+      });
 
-    while (true) {
-      //@ts-ignore
-      const { done, value } = await reader?.read();
-      if (done) break;
-      const chunk = decoder.decode(value, { stream: true });
-      aiResponse += chunk;
-      console.log("Stream chunk:", chunk);
-    }
-
-    console.log("Final AI Response:", aiResponse);
-
-    // Process the final response
-    const hasHtmlBlock = aiResponse.includes('```html');
-
-    if (hasHtmlBlock) {
-      // Extract everything between ```html and ```
-      const startIndex = aiResponse.indexOf('```html') + 7;
-      let extractedCode = aiResponse.slice(startIndex);
-
-      const endIndex = extractedCode.lastIndexOf('```');
-      if (endIndex !== -1) {
-        extractedCode = extractedCode.slice(0, endIndex);
+      if (!result.ok) {
+        throw new Error("Failed to fetch AI response");
       }
 
-      // Update states
-      setGeneratedCode(extractedCode.trim());
-      setMessages((prev: any) => [
-        ...prev,
-        { role: 'assistant', content: 'your code is ready!' }
-      ]);
-    } else {
-      setMessages((prev: any) => [
-        ...prev,
-        { role: 'assistant', content: aiResponse }
-      ]);
-    }
+      const reader = result.body?.getReader();
+      const decoder = new TextDecoder();
 
-    setLoading(false);
+      let aiResponse = '';
+      setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
+
+      while (true) {
+        //@ts-ignore
+        const { done, value } = await reader?.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        aiResponse += chunk;
+
+        // Update assistant message content in real-time
+        setMessages((prev) => {
+          const newMessages = [...prev];
+          const lastMessage = newMessages[newMessages.length - 1];
+          if (lastMessage && lastMessage.role === 'assistant') {
+            lastMessage.content = aiResponse;
+          }
+          return newMessages;
+        });
+
+        // Try to extract code in real-time if it exists
+        if (aiResponse.includes('```html')) {
+          const startIndex = aiResponse.indexOf('```html') + 7;
+          let currentCode = aiResponse.slice(startIndex);
+          const endIndex = currentCode.lastIndexOf('```');
+          if (endIndex !== -1) {
+            currentCode = currentCode.slice(0, endIndex);
+          }
+          setGeneratedCode(currentCode.trim());
+        }
+      }
+    } catch (error) {
+      console.error("Error sending message:", error);
+      setMessages((prev) => [...prev, { role: 'assistant', content: "Sorry, something went wrong. Please try again." }]);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -117,7 +124,7 @@ function Playground() {
         <ChatSection messages={messages ?? []} onSend={(input: string) => SendMessage(input)} />
 
         {/* website design section */}
-        <WebsiteDesign />
+        <WebsiteDesign generatedCode={generatedCode} />
         {/* setting section */}
         {/* <ElementSettingSection/> */}
       </div>
