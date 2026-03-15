@@ -1,27 +1,31 @@
-import { createOpenRouter } from '@openrouter/ai-sdk-provider';
-import { streamText } from 'ai';
+import { GoogleGenAI } from "@google/genai";
 
-const openrouter = createOpenRouter({
-  apiKey: process.env.OPENROUTER_API_KEY,
-});
+const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY });
 
 export async function POST(req: Request) {
   try {
     const { messages } = await req.json();
-    const systemInstruction = {
-      role: 'system',
-      content: 'You are an expert web developer. You must always wrap your final code response entirely within ```html ... ``` tags. Include no other markdown formatting.'
-    };
+    const systemInstruction = 'You are an expert web developer. If the user asks you to write code or develop a website, you must wrap your complete HTML code response entirely within ```html ... ``` tags. However, if the user asks a normal question, says hello, or provides general feedback without asking for code, reply naturally in plain text without generating code.';
 
-    const result = await streamText({
-      model: openrouter('meta-llama/llama-3.1-8b-instruct:free'),
-      messages: [systemInstruction, ...messages],
+    const formattedContents = messages.map((msg: any) => ({
+      role: msg.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: msg.content }]
+    }));
+
+    const responseStream = await ai.models.generateContentStream({
+      model: "gemini-3-flash-preview",
+      contents: formattedContents,
+      config: {
+        systemInstruction: systemInstruction,
+      }
     });
 
     const readableStream = new ReadableStream({
       async start(controller) {
-        for await (const chunk of result.textStream) {
-          controller.enqueue(new TextEncoder().encode(chunk));
+        for await (const chunk of responseStream) {
+          if (chunk.text) {
+            controller.enqueue(new TextEncoder().encode(chunk.text));
+          }
         }
         controller.close();
       },

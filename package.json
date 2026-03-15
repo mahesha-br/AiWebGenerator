@@ -9,6 +9,8 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^6.37.2",
+    "@codesandbox/sandpack-react": "^2.20.0",
+    "@google/genai": "^1.45.0",
     "@hookform/resolvers": "^5.2.2",
     "@neondatabase/serverless": "^1.0.2",
     "@openrouter/ai-sdk-provider": "^2.2.3",

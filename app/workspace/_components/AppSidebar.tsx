@@ -20,11 +20,11 @@ export function AppSidebar() {
   const [projectList, setProjectList] = useState([]);
   const { userDetail, setUserDetail } = useContext(UserDetailContext);
   return (
-    <Sidebar>
-      <SidebarHeader className="">
-        <div className='flex items-center gap-1 mt-0.5 '>
-          <Image src={'/logo.svg'} alt='logo' width={40} height={40} />
-          <h2 className='font-bold text-xl whitespace-nowrap'>AI Website Generator</h2>
+    <Sidebar className="bg-gray-50 dark:bg-gray-900 border-r">
+      <SidebarHeader className="p-4">
+        <div className='flex items-center gap-2 mt-0.5'>
+          <Image src={'/logo.svg'} alt='logo' width={40} height={40} className="shrink-0" />
+          <h2 className='font-bold text-lg leading-tight line-clamp-2'>AI Website Generator</h2>
         </div>
         <Link href="/workspace" className='mt-5 w-full'>
           <Button className='w-full'>+ Add New Project</Button>

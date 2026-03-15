@@ -15,7 +15,8 @@ export type Frame = {
 }
 export type Messages = {
   role: string,
-  content: string
+  content: string,
+  loading?: boolean
 }
 
 
@@ -44,6 +45,10 @@ function Playground() {
       });
       console.log(result.data);
       setFrameDetail(result.data)
+      if (result.data?.chatMessages?.length == 1) {
+        const userMsg = result.data?.chatMessages[0].content
+        SendMessage(userMsg)
+      }
 
     } catch (error) {
       console.error("Error fetching frame details:", error);
@@ -65,24 +70,39 @@ function Playground() {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          messages: updatedMessages // pass full conversation history
+          messages: updatedMessages, // pass full conversation history
+          projectId: projectId as string,
         })
       });
 
       if (!result.ok) {
-        throw new Error("Failed to fetch AI response");
+        const errText = await result.text();
+        console.error("Backend error response:", errText);
+        throw new Error(`Failed to fetch AI response: ${result.statusText}`);
       }
 
       const reader = result.body?.getReader();
       const decoder = new TextDecoder();
 
       let aiResponse = '';
-      setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
+      setMessages((prev) => [...prev, { role: 'assistant', content: '', loading: true }]);
 
       while (true) {
         //@ts-ignore
         const { done, value } = await reader?.read();
-        if (done) break;
+
+        // If streaming is complete, mark the message as no longer loading
+        if (done) {
+          setMessages((prev) => {
+            const newMessages = [...prev];
+            const lastMessage = newMessages[newMessages.length - 1];
+            if (lastMessage && lastMessage.role === 'assistant') {
+              lastMessage.loading = false;
+            }
+            return newMessages;
+          });
+          break;
+        }
 
         const chunk = decoder.decode(value, { stream: true });
         aiResponse += chunk;
@@ -110,7 +130,7 @@ function Playground() {
       }
     } catch (error) {
       console.error("Error sending message:", error);
-      setMessages((prev) => [...prev, { role: 'assistant', content: "Sorry, something went wrong. Please try again." }]);
+      setMessages((prev) => [...prev, { role: 'assistant', content: "Sorry, something went wrong. Please try again.", loading: false }]);
     } finally {
       setLoading(false);
     }
@@ -124,7 +144,7 @@ function Playground() {
         <ChatSection messages={messages ?? []} onSend={(input: string) => SendMessage(input)} />
 
         {/* website design section */}
-        <WebsiteDesign generatedCode={generatedCode} />
+        <WebsiteDesign generatedCode={generatedCode ? { "index.html": generatedCode } : {}} />
         {/* setting section */}
         {/* <ElementSettingSection/> */}
       </div>
