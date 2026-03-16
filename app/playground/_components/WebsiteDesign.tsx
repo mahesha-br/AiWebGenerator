@@ -46,7 +46,8 @@ function WebsiteDesign({ generatedCode }: Props) {
                 </div>
             ) : (
                 <div className="w-full h-full border-none rounded-lg flex items-center justify-center text-black dark:text-white bg-gray-50 dark:bg-black">
-                    Your website design will appear here...
+                    Your Design Is Generating Soon...
+
                 </div>
             )}
         </div>
