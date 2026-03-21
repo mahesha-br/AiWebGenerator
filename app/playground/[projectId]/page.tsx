@@ -33,7 +33,25 @@ function Playground() {
     if (frameId && projectId) {
       GetFrameDetails();
     }
-  }, [frameId, projectId])
+  }, [frameId, projectId]);
+
+  useEffect(() => {
+    if (messages.length > 0) {
+      SaveMessages();
+    }
+  }, [messages])
+
+  const SaveMessages = async () => {
+    try {
+      const result = await axios.put('/api/chats', {
+        messages: messages,
+        frameId: frameId
+      });
+      console.log(result.data);
+    } catch (error) {
+      console.error("Error saving messages:", error);
+    }
+  }
 
   const GetFrameDetails = async () => {
     try {
@@ -44,10 +62,28 @@ function Playground() {
         }
       });
       console.log(result.data);
-      setFrameDetail(result.data)
-      if (result.data?.chatMessages?.length == 1) {
-        const userMsg = result.data?.chatMessages[0].content
-        SendMessage(userMsg)
+      setFrameDetail(result.data);
+      
+      const chatMessages = result.data?.chatMessages || [];
+      if (chatMessages.length === 1) {
+        const userMsg = chatMessages[0].content;
+        SendMessage(userMsg);
+      } else if (chatMessages.length > 1) {
+        setMessages(chatMessages);
+        
+        const lastMsg = chatMessages[chatMessages.length - 1];
+        if (lastMsg.role === 'assistant' && lastMsg.content) {
+          const aiResponse = lastMsg.content;
+          if (aiResponse.includes('```html')) {
+            const startIndex = aiResponse.indexOf('```html') + 7;
+            let currentCode = aiResponse.slice(startIndex);
+            const endIndex = currentCode.lastIndexOf('```');
+            if (endIndex !== -1) {
+              currentCode = currentCode.slice(0, endIndex);
+            }
+            setGeneratedCode(currentCode.trim());
+          }
+        }
       }
 
     } catch (error) {
