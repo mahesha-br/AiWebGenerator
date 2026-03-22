@@ -27,6 +27,7 @@ function Playground() {
   const [frameDetail, setFrameDetail] = useState<Frame>();
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<Messages[]>([]);
+  const [initialMessages, setInitialMessages] = useState<Messages[]>([]);
   const [generatedCode, setGeneratedCode] = useState<string>("")
 
   useEffect(() => {
@@ -44,7 +45,7 @@ function Playground() {
   const SaveMessages = async () => {
     try {
       const result = await axios.put('/api/chats', {
-        messages: messages,
+        messages: [...initialMessages, ...messages],
         frameId: frameId
       });
       console.log(result.data);
@@ -69,7 +70,7 @@ function Playground() {
         const userMsg = chatMessages[0].content;
         SendMessage(userMsg);
       } else if (chatMessages.length > 1) {
-        setMessages(chatMessages);
+        setInitialMessages(chatMessages);
         
         const lastMsg = chatMessages[chatMessages.length - 1];
         if (lastMsg.role === 'assistant' && lastMsg.content) {
@@ -106,7 +107,7 @@ function Playground() {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          messages: updatedMessages, // pass full conversation history
+          messages: [...initialMessages, ...updatedMessages], // pass full conversation history
           projectId: projectId as string,
         })
       });
