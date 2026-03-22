@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Sandpack } from "@codesandbox/sandpack-react";
 import WebPageTools from './WebPageTools';
 
@@ -9,8 +9,8 @@ type Props = {
 
 function WebsiteDesign({ generatedCode }: Props) {
     const [isMobile, setIsMobile] = useState(false);
-
     const [selectedScreenSize, setSelectedScreenSize] = useState('web');
+    const iframeRef = useRef<HTMLIFrameElement>(null);
 
     useEffect(() => {
         const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -18,6 +18,90 @@ function WebsiteDesign({ generatedCode }: Props) {
         window.addEventListener('resize', checkMobile);
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
+
+    useEffect(() => {
+        if (!iframeRef.current) return;
+        const doc = iframeRef.current.contentDocument;
+        if (!doc) return;
+
+        const HTML_CODE = generatedCode["index.html"];
+        if (!HTML_CODE) return;
+
+        doc.open();
+        doc.write(HTML_CODE);
+        doc.close();
+
+        let hoverEl: HTMLElement | null = null;
+        let selectedEl: HTMLElement | null = null;
+
+        const handleMouseOver = (e: MouseEvent) => {
+            if (selectedEl) return;
+            const target = e.target as HTMLElement;
+            if (hoverEl && hoverEl !== target) {
+                hoverEl.style.outline = "";
+            }
+            hoverEl = target;
+            hoverEl.style.outline = "2px dotted blue";
+        };
+
+        const handleMouseOut = (e: MouseEvent) => {
+            if (selectedEl) return;
+            if (hoverEl) {
+                hoverEl.style.outline = "";
+                hoverEl = null;
+            }
+        };
+
+        const handleBlur = () => {
+            if (selectedEl) {
+                console.log("final edited element:", selectedEl.outerHTML);
+            }
+        };
+
+        const handleClick = (e: MouseEvent) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const target = e.target as HTMLElement;
+
+            if (selectedEl && selectedEl !== target) {
+                selectedEl.style.outline = "";
+                selectedEl.removeAttribute("contenteditable");
+                selectedEl.removeEventListener("blur", handleBlur);
+            }
+            selectedEl = target;
+            selectedEl.style.outline = "2px solid red";
+            selectedEl.setAttribute("contenteditable", "true");
+            selectedEl.focus();
+            selectedEl.addEventListener("blur", handleBlur);
+            console.log("Selected element:", selectedEl);
+        };
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape" && selectedEl) {
+                selectedEl.removeAttribute("contenteditable");
+                selectedEl.style.outline = "";
+                selectedEl.removeEventListener("blur", handleBlur);
+                selectedEl = null;
+            }
+        };
+
+        if (doc.body) {
+            doc.body.addEventListener("mouseover", handleMouseOver);
+            doc.body.addEventListener("mouseout", handleMouseOut);
+            doc.body.addEventListener("click", handleClick);
+        }
+        doc.addEventListener("keydown", handleKeyDown);
+
+        // cleanup on unmount or re-render
+        return () => {
+            if (doc.body) {
+                doc.body.removeEventListener("mouseover", handleMouseOver);
+                doc.body.removeEventListener("mouseout", handleMouseOut);
+                doc.body.removeEventListener("click", handleClick);
+            }
+            doc.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [generatedCode]);
 
     const hasFiles = Object.keys(generatedCode).length > 0;
 
@@ -38,7 +122,7 @@ function WebsiteDesign({ generatedCode }: Props) {
                     <div className="w-full h-full border rounded-xl shadow-sm overflow-hidden bg-white dark:bg-black">
                         {Object.keys(generatedCode).length === 1 && generatedCode["index.html"] ? (
                             <iframe
-                                srcDoc={generatedCode["index.html"]}
+                                ref={iframeRef}
                                 title="Website Design Preview"
                                 className="w-full h-full"
                             />
