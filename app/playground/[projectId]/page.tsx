@@ -83,8 +83,8 @@ function Playground() {
     const newUserMessage = { role: 'user', content: userInput };
     const updatedMessages = [...messages, newUserMessage];
 
-    //add user messages to chat
-    setMessages(updatedMessages);
+    // add user and initial assistant loading message to chat immediately
+    setMessages([...updatedMessages, { role: 'assistant', content: '', loading: true }]);
 
     try {
       const result = await fetch('/api/ai-model', {
@@ -108,7 +108,6 @@ function Playground() {
       const decoder = new TextDecoder();
 
       let aiResponse = '';
-      setMessages((prev) => [...prev, { role: 'assistant', content: '', loading: true }]);
 
       while (true) {
         //@ts-ignore
@@ -153,7 +152,15 @@ function Playground() {
       }
     } catch (error) {
       console.error("Error sending message:", error);
-      setMessages((prev) => [...prev, { role: 'assistant', content: "Sorry, something went wrong. Please try again.", loading: false }]);
+      setMessages((prev) => {
+        const newMessages = [...prev];
+        const lastMessage = newMessages[newMessages.length - 1];
+        if (lastMessage && lastMessage.role === 'assistant') {
+          lastMessage.content = "Sorry, something went wrong. Please try again.";
+          lastMessage.loading = false;
+        }
+        return newMessages;
+      });
     } finally {
       setLoading(false);
     }
