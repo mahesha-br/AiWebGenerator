@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
-import { Monitor, SquareArrowOutUpRight, TabletSmartphone } from 'lucide-react'
-import React from 'react'
+import { Code2Icon, Download, Monitor, SquareArrowOutUpRight, TabletSmartphone } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
+import ViewCodeBlog from './ViewCodeBlog';
 
 interface WebPageToolsProps {
     selectedScreenSize?: string;
@@ -10,18 +11,25 @@ interface WebPageToolsProps {
 
 const WebPageTools = ({ selectedScreenSize, setSelectedScreenSize, generatedCode }: WebPageToolsProps) => {
 
-    const ViewInNewTab = () => {
+    const [finalCode, setFinalCode] = useState<string>();
+
+    useEffect(() => {
         if (!generatedCode) return;
-
-        // generatedCode is a Record<string, string> (mapping filenames to code). Get the main file's content.
         const codeString = generatedCode["index.html"] || Object.values(generatedCode)[0] || '';
-
+        
         const cleanCode = codeString
             .replaceAll('```html', '')
             .replace('```', '')
             .replace('html', '')
 
-        const blob = new Blob([cleanCode], { type: 'text/html' });
+        setFinalCode(cleanCode)
+
+    }, [generatedCode])
+
+    const ViewInNewTab = () => {
+        if (!finalCode) return;
+
+        const blob = new Blob([finalCode], { type: 'text/html' });
         const url = URL.createObjectURL(blob);
 
         window.open(url, "_blank");
@@ -38,10 +46,13 @@ const WebPageTools = ({ selectedScreenSize, setSelectedScreenSize, generatedCode
                     onClick={() => setSelectedScreenSize?.('mobile')}><TabletSmartphone /></Button>
             </div>
 
-            <div>
+            <div className='flex gap-2'>
                 <Button variant={'outline'} onClick={() => ViewInNewTab()}>view <SquareArrowOutUpRight /></Button>
+                <ViewCodeBlog code={finalCode}>
+                    <Button>Code <Code2Icon /></Button>
+                </ViewCodeBlog>
+                <Button>Download <Download /></Button>
             </div>
-
         </div>
     )
 }
