@@ -1,4 +1,5 @@
-import React from 'react'
+'use client'
+import React, { useState, useEffect } from 'react'
 import { Sandpack } from "@codesandbox/sandpack-react";
 
 type Props = {
@@ -6,6 +7,15 @@ type Props = {
 }
 
 function WebsiteDesign({ generatedCode }: Props) {
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth < 768);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
     const hasFiles = Object.keys(generatedCode).length > 0;
 
     // Default config for Sandpack to include Tailwind CSS
@@ -19,7 +29,7 @@ function WebsiteDesign({ generatedCode }: Props) {
     };
 
     return (
-        <div className='p-5 flex-1 h-[91vh] overflow-hidden bg-gray-50 dark:bg-black'>
+        <div className='p-2 md:p-5 flex-1 h-[50vh] md:h-[91vh] overflow-hidden bg-gray-50 dark:bg-black w-full'>
             {hasFiles ? (
                 <div className="w-full h-full border rounded-lg shadow-sm overflow-hidden bg-white dark:bg-black">
                     {Object.keys(generatedCode).length === 1 && generatedCode["index.html"] ? (
@@ -37,7 +47,7 @@ function WebsiteDesign({ generatedCode }: Props) {
                             options={{
                                 showNavigator: true,
                                 showTabs: true,
-                                editorHeight: "80vh",
+                                editorHeight: isMobile ? "40vh" : "80vh",
                                 editorWidthPercentage: 40,
                                 externalResources: ["https://cdn.tailwindcss.com"]
                             }}

@@ -169,7 +169,7 @@ function Playground() {
   return (
     <div>
       <PlaygroundHeader />
-      <div className='flex'>
+      <div className='flex flex-col md:flex-row w-full'>
         {/* Chatarea section */}
         <ChatSection messages={messages ?? []} onSend={(input: string) => SendMessage(input)} />
 

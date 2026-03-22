@@ -19,7 +19,7 @@ function ChatSection({ messages, onSend }: Props) {
         setInput('')
     }
     return (
-        <div className='w-96 shadow h-[91vh] p-4 flex flex-col'>
+        <div className='w-full md:w-96 shadow h-[50vh] md:h-[91vh] p-4 flex flex-col md:shrink-0'>
             {/* Message Section */}
             <div className='flex-1 overflow-y-auto p-4 space-y-3 flex flex-col'>
                 {messages?.length == 0 ?
