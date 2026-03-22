@@ -16,11 +16,11 @@ const WebPageTools = ({ selectedScreenSize, setSelectedScreenSize, generatedCode
     useEffect(() => {
         if (!generatedCode) return;
         const codeString = generatedCode["index.html"] || Object.values(generatedCode)[0] || '';
-        
+
         const cleanCode = codeString
             .replaceAll('```html', '')
             .replace('```', '')
-            .replace('html', '')
+            .replaceAll('html', '')
 
         setFinalCode(cleanCode)
 
@@ -29,10 +29,23 @@ const WebPageTools = ({ selectedScreenSize, setSelectedScreenSize, generatedCode
     const ViewInNewTab = () => {
         if (!finalCode) return;
 
-        const blob = new Blob([finalCode], { type: 'text/html' });
+        const blob = new Blob([finalCode || ''], { type: 'text/html' });
         const url = URL.createObjectURL(blob);
 
         window.open(url, "_blank");
+    }
+
+    const downloadCode = () => {
+        if (!finalCode) return;
+        const blob = new Blob([finalCode], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url)
     }
 
     return (
@@ -51,7 +64,7 @@ const WebPageTools = ({ selectedScreenSize, setSelectedScreenSize, generatedCode
                 <ViewCodeBlog code={finalCode}>
                     <Button>Code <Code2Icon /></Button>
                 </ViewCodeBlog>
-                <Button>Download <Download /></Button>
+                <Button onClick={downloadCode}>Download <Download /></Button>
             </div>
         </div>
     )
