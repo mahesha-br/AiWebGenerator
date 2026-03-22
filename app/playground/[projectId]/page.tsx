@@ -210,8 +210,7 @@ function Playground() {
 
         {/* website design section */}
         <WebsiteDesign generatedCode={generatedCode ? { "index.html": generatedCode } : {}} />
-        {/* setting section */}
-        {/* <ElementSettingSection/> */}
+
       </div>
     </div>
   )
