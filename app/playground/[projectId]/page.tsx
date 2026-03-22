@@ -66,6 +66,11 @@ function Playground() {
       console.log(result.data);
       setFrameDetail(result.data);
 
+      const designCode = result.data?.designCode;
+      const index = designCode.indexOf("```html") + 7;
+      const formatedCode = designCode.slice(index);
+      setGeneratedCode(formatedCode)
+
       const chatMessages = result.data?.chatMessages || [];
       if (chatMessages.length === 1) {
         const userMsg = chatMessages[0].content;
