@@ -6,6 +6,7 @@ import ChatSection from '../_components/ChatSection'
 import WebsiteDesign from '../_components/WebsiteDesign'
 import ElementSettingSection from '../_components/ElementSettingSection'
 import { useParams, useSearchParams } from 'next/navigation'
+import { toast } from 'sonner'
 
 export type Frame = {
   projectId: string,
@@ -64,7 +65,7 @@ function Playground() {
       });
       console.log(result.data);
       setFrameDetail(result.data);
-      
+
       const chatMessages = result.data?.chatMessages || [];
       if (chatMessages.length === 1) {
         const userMsg = chatMessages[0].content;
@@ -85,6 +86,8 @@ function Playground() {
 
     // add user and initial assistant loading message to chat immediately
     setMessages([...updatedMessages, { role: 'assistant', content: '', loading: true }]);
+
+    let finalCode = generatedCode;
 
     try {
       const result = await fetch('/api/ai-model', {
@@ -147,7 +150,8 @@ function Playground() {
           if (endIndex !== -1) {
             currentCode = currentCode.slice(0, endIndex);
           }
-          setGeneratedCode(currentCode.trim());
+          finalCode = currentCode.trim();
+          setGeneratedCode(finalCode);
         }
       }
     } catch (error) {
@@ -162,7 +166,23 @@ function Playground() {
         return newMessages;
       });
     } finally {
+      await SaveGeneratedCode(finalCode);
       setLoading(false);
+    }
+  }
+
+  const SaveGeneratedCode = async (codeToSave?: string) => {
+    try {
+      const code = codeToSave ?? generatedCode;
+      const result = await axios.put('/api/frames', {
+        designCode: code,
+        frameId: frameId,
+        projectId: projectId
+      });
+      console.log(result.data);
+      toast.success('Website is ready!')
+    } catch (error) {
+      console.error("Failed to save code:", error);
     }
   }
 

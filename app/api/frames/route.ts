@@ -1,6 +1,6 @@
 import db from "@/config/db";
 import { chatTable, frameTable } from "@/config/schema";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
@@ -32,5 +32,20 @@ export async function GET(req: NextRequest) {
     } catch (error) {
         console.error("Error in frames GET API:", error);
         return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    }
+}
+
+export async function PUT(req: NextRequest) {
+    try {
+        const { designCode, frameId, projectId } = await req.json();
+
+        const result = await db.update(frameTable).set({
+            designCode: designCode
+        }).where(and(eq(frameTable.frameId, frameId), eq(frameTable.projectId, projectId)));
+
+        return NextResponse.json({ result: 'Updated!' });
+    } catch (error) {
+        console.error("PUT /api/frames Error:", error);
+        return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
     }
 }
