@@ -30,10 +30,10 @@ function WebsiteDesign({ generatedCode }: Props) {
     };
 
     return (
-        <div className='flex flex-col gap-3 p-2 md:p-5 flex-1 h-[50vh] md:h-[91vh] overflow-hidden rounded-xl border-2 bg-gray-50 dark:bg-black w-full'>
+        <div className='flex flex-col gap-4 p-2 md:p-4 flex-1 h-[50vh] md:h-[91vh] w-full'>
             <div className='flex-1 w-full min-h-0 relative'>
             {hasFiles ? (
-                <div className="w-full h-full border rounded-lg shadow-sm overflow-hidden bg-white dark:bg-black">
+                <div className="w-full h-full border rounded-xl shadow-sm overflow-hidden bg-white dark:bg-black">
                     {Object.keys(generatedCode).length === 1 && generatedCode["index.html"] ? (
                         <iframe
                             srcDoc={generatedCode["index.html"]}
@@ -57,7 +57,7 @@ function WebsiteDesign({ generatedCode }: Props) {
                     )}
                 </div>
             ) : (
-                <div className="w-full h-full border-none rounded-lg flex items-center justify-center text-black dark:text-white bg-gray-50 dark:bg-black">
+                <div className="w-full h-full border rounded-xl shadow-sm flex items-center justify-center text-gray-500 dark:text-gray-400 bg-white dark:bg-black">
                     Your Design Is Generating Soon...
 
                 </div>
