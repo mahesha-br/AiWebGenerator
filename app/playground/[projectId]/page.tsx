@@ -67,9 +67,19 @@ function Playground() {
       setFrameDetail(result.data);
 
       const designCode = result.data?.designCode;
-      const index = designCode.indexOf("```html") + 7;
-      const formatedCode = designCode.slice(index);
-      setGeneratedCode(formatedCode)
+      if (designCode) {
+        if (designCode.includes("```html")) {
+          const index = designCode.indexOf("```html") + 7;
+          let formattedCode = designCode.slice(index);
+          const endIndex = formattedCode.lastIndexOf("```");
+          if (endIndex !== -1) {
+            formattedCode = formattedCode.slice(0, endIndex);
+          }
+          setGeneratedCode(formattedCode.trim());
+        } else {
+          setGeneratedCode(designCode);
+        }
+      }
 
       const chatMessages = result.data?.chatMessages || [];
       if (chatMessages.length === 1) {
