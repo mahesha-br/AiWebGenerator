@@ -66,7 +66,8 @@ function WebsiteDesign({ generatedCode }: Props) {
                 )}
             </div>
             <WebPageTools selectedScreenSize={selectedScreenSize}
-                setSelectedScreenSize={(v: string) => setSelectedScreenSize(v)} />
+                setSelectedScreenSize={(v: string) => setSelectedScreenSize(v)}
+                generatedCode={generatedCode} />
         </div>
     )
 }
