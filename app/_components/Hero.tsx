@@ -3,7 +3,8 @@
 import { Button } from '@/components/ui/button'
 import { SignInButton, useUser } from '@clerk/nextjs'
 import axios from 'axios'
-import { ArrowUp, HomeIcon, ImagePlus, Key, LayoutDashboard, Loader2Icon, User } from 'lucide-react'
+import { ArrowUp, HomeIcon, ImagePlus, Key, LayoutDashboard, User } from 'lucide-react'
+import { Spinner } from '@/components/ui/spinner'
 import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 import { toast } from 'sonner'
@@ -89,7 +90,7 @@ function Hero() {
         <div className='flex justify-between items-center'>
           <Button variant={'ghost'} ><ImagePlus /></Button>
           <Button disabled={!userInput || loading} onClick={CreateNewProject}>
-            {loading ? <Loader2Icon className='animate-spin' /> : <ArrowUp />}
+            {loading ? <Spinner /> : <ArrowUp />}
           </Button>
         </div>
       </div>

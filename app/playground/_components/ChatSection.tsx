@@ -1,7 +1,10 @@
 import React, { useState } from 'react'
 import { Messages } from '../[projectId]/page'
 import { Button } from '@/components/ui/button'
-import { ArrowUp, Loader2 } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
+import { Spinner } from '@/components/ui/spinner'
+
+
 
 type Props = {
     messages: Messages[]
@@ -33,9 +36,9 @@ function ChatSection({ messages, onSend }: Props) {
                                     ) : (
                                         <div className="whitespace-pre-wrap">
                                             {msg.loading && msg.content === '' ? (
-                                                <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
-                                                    <Loader2 className="h-4 w-4 animate-spin" />
-                                                    <span className="text-xs italic">Thinking and working on your request...</span>
+                                                <div className="flex items-center gap-2 p-1">
+                                                    <Spinner className="text-gray-400" />
+                                                    <span className="text-gray-400 animate-pulse">Thinking...</span>
                                                 </div>
                                             ) : msg.content.includes('```html') ? (
                                                 <div className="flex flex-col gap-2">
@@ -45,7 +48,7 @@ function ChatSection({ messages, onSend }: Props) {
                                                             <span>✨ your code is ready</span>
                                                         ) : (
                                                             <div className="flex items-center gap-2">
-                                                                <Loader2 className="h-4 w-4 animate-spin text-blue-600 dark:text-blue-400" />
+                                                                <Spinner className="text-blue-600 dark:text-blue-400" />
                                                                 <span>Generating code...</span>
                                                             </div>
                                                         )}

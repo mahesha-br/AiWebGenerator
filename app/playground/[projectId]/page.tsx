@@ -71,20 +71,6 @@ function Playground() {
         SendMessage(userMsg);
       } else if (chatMessages.length > 1) {
         setInitialMessages(chatMessages);
-        
-        const lastMsg = chatMessages[chatMessages.length - 1];
-        if (lastMsg.role === 'assistant' && lastMsg.content) {
-          const aiResponse = lastMsg.content;
-          if (aiResponse.includes('```html')) {
-            const startIndex = aiResponse.indexOf('```html') + 7;
-            let currentCode = aiResponse.slice(startIndex);
-            const endIndex = currentCode.lastIndexOf('```');
-            if (endIndex !== -1) {
-              currentCode = currentCode.slice(0, endIndex);
-            }
-            setGeneratedCode(currentCode.trim());
-          }
-        }
       }
 
     } catch (error) {
