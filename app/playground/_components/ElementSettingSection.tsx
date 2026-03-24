@@ -9,13 +9,18 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-function ElementSettingSection() {
+type Props = {
+  selectedEl: HTMLElement,
+  clearSelection: () => void;
+}
+
+function ElementSettingSection({ selectedEl, clearSelection }: Props) {
   return (
     <div className='w-96 shadow p-4'>
       <h2 className='flex gap-2 items-center font-bold'><SwatchBook />Settings</h2>
 
       <label className='text-sm' > Font Size</label>
-      <Select>
+      <Select defaultValue={selectedEl?.style?.fontSize || '21px'}>
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Select Size" />
         </SelectTrigger>

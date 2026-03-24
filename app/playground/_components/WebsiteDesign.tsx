@@ -12,6 +12,7 @@ function WebsiteDesign({ generatedCode }: Props) {
     const [isMobile, setIsMobile] = useState(false);
     const [selectedScreenSize, setSelectedScreenSize] = useState('web');
     const iframeRef = useRef<HTMLIFrameElement>(null);
+    const [selectedElement, setSelectedElement] = useState<HTMLElement | null>();
 
     useEffect(() => {
         const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -75,6 +76,7 @@ function WebsiteDesign({ generatedCode }: Props) {
             selectedEl.focus();
             selectedEl.addEventListener("blur", handleBlur);
             console.log("Selected element:", selectedEl);
+            setSelectedElement(selectedEl);
         };
 
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -156,7 +158,8 @@ function WebsiteDesign({ generatedCode }: Props) {
                     generatedCode={generatedCode} />
             </div>
             {/* setting section */}
-            <ElementSettingSection />
+            {/* @ts-ignore */}
+            <ElementSettingSection selectedEl={selectedElement} clearSelection={() => setSelectedElement(null)} />
         </div>
     )
 }
