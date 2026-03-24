@@ -28,13 +28,14 @@ function ElementSettingSection({ selectedEl, clearSelection }: Props) {
           <SelectGroup>
             {[...Array(53)].map((item, index) => (
               <SelectItem value={index + 12 + 'px'} key={index}>{index + 12}px</SelectItem>
-
-
             ))}
-
           </SelectGroup>
         </SelectContent>
       </Select>
+      <label className='text-sm mt-3'>Text Color</label>
+      <div>
+        <input type='color' className='w-[40px] h-[40px] rounded-lg' />
+      </div>
 
 
     </div>
