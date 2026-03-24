@@ -15,6 +15,21 @@ function ElementSettingSection() {
       <h2 className='flex gap-2 items-center font-bold'><SwatchBook />Settings</h2>
 
       <label className='text-sm' > Font Size</label>
+      <Select>
+        <SelectTrigger className="w-full">
+          <SelectValue placeholder="Select Size" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            {[...Array(53)].map((item, index) => (
+              <SelectItem value={index + 12 + 'px'} key={index}>{index + 12}px</SelectItem>
+
+
+            ))}
+
+          </SelectGroup>
+        </SelectContent>
+      </Select>
 
 
     </div>
