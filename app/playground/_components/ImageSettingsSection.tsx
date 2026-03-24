@@ -92,6 +92,12 @@ function ImageSettingSection({ selectedEl }: Props) {
     const openFileDialog = () => {
         fileInputRef.current?.click();
     };
+    const GenerateAiImage = () => {
+        setLoading(true)
+        const url = `https://ik.imagekit.io/lfymolxfk/ik-genimg-prompt-${altText}/${Date.now()}.png`
+        setPreview(url);
+        selectedEl.setAttribute('src', url)
+    }
 
     return (
         <div className="w-96 shadow p-4 space-y-4">
@@ -106,6 +112,7 @@ function ImageSettingSection({ selectedEl }: Props) {
                     alt={altText}
                     className="max-h-40 object-contain border rounded cursor-pointer hover:opacity-80"
                     onClick={openFileDialog}
+                    onLoad={() => setLoading(false)}
                 />
             </div>
 
@@ -141,8 +148,9 @@ function ImageSettingSection({ selectedEl }: Props) {
                 />
             </div>
 
-            <Button className="w-full">
-                Generate AI Image
+            <Button className="w-full" onClick={GenerateAiImage}
+                disabled={loading}>
+                {loading && <Loader2Icon className="animate-spin" />}   Generate AI Image
             </Button>
 
             {/* Transform Buttons */}
