@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { Sandpack } from "@codesandbox/sandpack-react";
 import WebPageTools from './WebPageTools';
 import ElementSettingSection from './ElementSettingSection';
+import ImageSettingSection from './ImageSettingsSection';
 
 type Props = {
     generatedCode: Record<string, string>
@@ -148,8 +149,7 @@ function WebsiteDesign({ generatedCode }: Props) {
                         </div>
                     ) : (
                         <div className="w-full h-full border rounded-xl shadow-sm flex items-center justify-center text-gray-500 dark:text-gray-400 bg-white dark:bg-black">
-                            Your Design Is Generating Soon...
-
+                            <span>Your Design Is Generating Soon...</span>
                         </div>
                     )}
                 </div>
@@ -159,7 +159,11 @@ function WebsiteDesign({ generatedCode }: Props) {
             </div>
             {/* setting section */}
             {/* @ts-ignore */}
-            <ElementSettingSection selectedEl={selectedElement} clearSelection={() => setSelectedElement(null)} />
+            {/* <ElementSettingSection selectedEl={selectedElement} clearSelection={() => setSelectedElement(null)} /> */}
+            {selectedElement?.tagName == 'IMG' ?
+                // @ts-ignore
+                <ImageSettingSection selectedEl={selectedElement} /> :
+                selectedElement ? <ElementSettingSection selectedEl={selectedElement} clearSelection={() => setSelectedElement(null)} /> : null}
         </div>
     )
 }
