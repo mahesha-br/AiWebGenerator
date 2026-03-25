@@ -22,7 +22,7 @@ function Header() {
   return (
     <div className='flex items-center justify-between p-4 shadow'>
       <div className='flex gap-2 items-center'>
-        <Image src={'/logo.png'} alt='logo' width={35} height={35} />
+        <Image src={'/logo.svg'} alt='logo' width={35} height={35} />
         <h2 className='font-bold text-xl'>AI Website generator</h2>
       </div>
 
