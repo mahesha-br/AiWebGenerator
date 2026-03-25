@@ -75,10 +75,10 @@ function Hero() {
   }
 
   return (
-    <div className='flex flex-col items-center h-[80vh] justify-center'>
+    <div className='flex flex-col items-center h-[80vh] justify-center px-4 md:px-0 text-center'>
       {/* Header & description */}
-      <h2 className='font-black text-6xl'> What should we Design</h2>
-      <p className='mt-2 text-xl text-gray-500'>Generate, Edit and explore design with AI,export code as well</p>
+      <h2 className='font-black text-4xl md:text-6xl'> What should we Design</h2>
+      <p className='mt-2 text-lg md:text-xl text-gray-500'>Generate, Edit and explore design with AI,export code as well</p>
 
       {/* input box */}
       <div className='w-full max-w-2xl p-5 border mt-5 rounded-2xl'>
@@ -98,7 +98,7 @@ function Hero() {
 
 
       {/* suggestion  list */}
-      <div className='mt-4 flex gap-3'>
+      <div className='mt-4 flex flex-wrap gap-3 justify-center'>
         {suggestions.map((suggestion, index) => (
           <Button key={index} variant={'outline'}
             onClick={() => setUserInput(suggestion.prompt)}

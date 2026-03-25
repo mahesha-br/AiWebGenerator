@@ -170,7 +170,7 @@ function WebsiteDesign({ generatedCode }: Props) {
 
 
     return (
-        <div className='flex gap-2 w-full'>
+        <div className='flex flex-col lg:flex-row gap-2 w-full'>
             <div className={`w-full flex flex-col gap-4 p-2 md:p-4 flex-1 h-[50vh] md:h-[91vh] relative`}>
                 <div className={`${selectedScreenSize === 'web' ? 'max-w-full' : 'max-w-[400px]'} w-full flex-1 min-h-0 relative transition-all duration-300`}>
                     {hasFiles ? (

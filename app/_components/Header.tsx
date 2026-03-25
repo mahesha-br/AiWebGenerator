@@ -26,7 +26,7 @@ function Header() {
         <h2 className='font-bold text-xl'>AI Website generator</h2>
       </div>
 
-      <div className='flex gap-3'>
+      <div className='hidden md:flex gap-3'>
         {MenuOptions.map((menu, index) => (
           <Button variant={'ghost'} key={index}>{menu.name}</Button>
         ))}
