@@ -18,9 +18,8 @@ const WebPageTools = ({ selectedScreenSize, setSelectedScreenSize, generatedCode
         const codeString = generatedCode["index.html"] || Object.values(generatedCode)[0] || '';
 
         const cleanCode = codeString
-            .replaceAll('```html', '')
-            .replace('```', '')
-            .replaceAll('html', '')
+            .replace(/```html\n?/g, '')
+            .replace(/```\n?/g, '');
 
         setFinalCode(cleanCode)
 

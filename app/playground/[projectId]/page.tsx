@@ -68,17 +68,16 @@ function Playground() {
 
       const designCode = result.data?.designCode;
       if (designCode) {
+        let extractedCode = designCode;
         if (designCode.includes("```html")) {
-          const index = designCode.indexOf("```html") + 7;
-          let formattedCode = designCode.slice(index);
-          const endIndex = formattedCode.lastIndexOf("```");
+          const startIndex = designCode.indexOf("```html") + 7;
+          extractedCode = designCode.slice(startIndex);
+          const endIndex = extractedCode.lastIndexOf("```");
           if (endIndex !== -1) {
-            formattedCode = formattedCode.slice(0, endIndex);
+            extractedCode = extractedCode.slice(0, endIndex);
           }
-          setGeneratedCode(formattedCode.trim());
-        } else {
-          setGeneratedCode(designCode);
         }
+        setGeneratedCode(extractedCode.trim());
       }
 
       const chatMessages = result.data?.chatMessages || [];
@@ -167,6 +166,14 @@ function Playground() {
           }
           finalCode = currentCode.trim();
           setGeneratedCode(finalCode);
+        } else {
+          // If no ```html tag yet, but we are streaming, 
+          // we might want to show the raw response or wait.
+          // For now, let's keep generatedCode as is or update if it looks like HTML
+          if (aiResponse.trim().startsWith('<')) {
+            finalCode = aiResponse.trim();
+            setGeneratedCode(finalCode);
+          }
         }
       }
     } catch (error) {
