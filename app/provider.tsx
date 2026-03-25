@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useUser } from '@clerk/nextjs';
 import { UserDetailContext } from './context/UserDetailContext';
+import { OnSaveContext } from './context/OnSaveContext';
 
 function Provider({
     children,
@@ -12,6 +13,8 @@ function Provider({
 
     const { user, isLoaded, isSignedIn } = useUser();
     const [userDetail, setUserDetail] = useState<any>(null);
+    const [onSaveData, setOnSaveData] = useState<any>(null)
+
 
     useEffect(() => {
         if (isLoaded && isSignedIn && user) {
@@ -36,10 +39,15 @@ function Provider({
         }
     }
     return (
+
         <UserDetailContext.Provider value={{ userDetail, setUserDetail }}>
-            <div>
-                {children}
-            </div>
+
+            <OnSaveContext.Provider value={{ onSaveData, setOnSaveData }}>
+                <div>
+                    {children}
+                </div>
+            </OnSaveContext.Provider>
+
         </UserDetailContext.Provider>
     )
 }
