@@ -15,36 +15,40 @@ export async function GET(req: NextRequest) {
         .where(eq(projectTable.createdBy, user?.primaryEmailAddress?.emailAddress))
         .orderBy(desc(projectTable.id));
 
+    const projectIds = projects.map(p => p.projectId).filter(Boolean) as string[];
+
     let results: {
         projectId: string;
         frameId: string;
         chats: { id: number; chatMessage: any; createdBy: string; createdOn: Date }[];
     }[] = [];
 
-    for (const project of projects) {
-        const frames = await db
-            .select({ frameId: frameTable.frameId })
+    if (projectIds.length > 0) {
+        const allFrames = await db
+            .select({ frameId: frameTable.frameId, projectId: frameTable.projectId })
             .from(frameTable)
             //@ts-ignore
-            .where(eq(frameTable.projectId, project.projectId));
+            .where(inArray(frameTable.projectId, projectIds));
 
-        // Fetch chats for all frames in this project in one query
-        const frameIds = frames.map((f: any) => f.frameId);
-        let chats: any[] = [];
+        const frameIds = allFrames.map((f: any) => f.frameId).filter(Boolean) as string[];
+
+        let allChats: any[] = [];
         if (frameIds.length > 0) {
-            chats = await db
+            allChats = await db
                 .select()
                 .from(chatTable)
                 .where(inArray(chatTable.frameId, frameIds));
         }
 
-        // Combine: attach chats to each frame
-        for (const frame of frames) {
-            results.push({
-                projectId: project.projectId ?? '',
-                frameId: frame.frameId ?? '',
-                chats: chats.filter((c) => c.frameId === frame.frameId),
-            });
+        for (const project of projects) {
+            const projectFrames = allFrames.filter(f => f.projectId === project.projectId);
+            for (const frame of projectFrames) {
+                results.push({
+                    projectId: project.projectId ?? '',
+                    frameId: frame.frameId ?? '',
+                    chats: allChats.filter((c) => c.frameId === frame.frameId),
+                });
+            }
         }
     }
 
