@@ -142,22 +142,19 @@ function WebsiteDesign({ generatedCode }: Props) {
                     const cloneDoc = iframeDoc.documentElement.cloneNode(true) as HTMLElement
                     //Remove all outlines
                     const AllEls = cloneDoc.querySelectorAll<HTMLElement>('*');
-                    AllEls.forEach(async el => {
+                    AllEls.forEach(el => {
                         el.style.outline = '';
                         el.style.cursor = '';
-                        const html = cloneDoc.outerHTML;
+                    });
 
-
-                        const result = await axios.put('/api/frames', {
-                            designCode: html,
-                            frameId: frameId,
-                            projectId: projectId
-                        });
-                        //console.log(result.data);
-                        toast.success('Saved!')
-
-                    })
                     const html = cloneDoc.outerHTML;
+
+                    const result = await axios.put('/api/frames', {
+                        designCode: html,
+                        frameId: frameId,
+                        projectId: projectId
+                    });
+                    toast.success('Saved!');
                     console.log("html to save", html)
                 }
             } catch (err) {
