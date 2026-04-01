@@ -167,16 +167,62 @@ function WebsiteDesign({ generatedCode }: Props) {
 
 
     return (
-        <div className='flex flex-col lg:flex-row gap-2 w-full'>
-            <div className={`w-full flex flex-col gap-4 p-2 md:p-4 flex-1 h-[50vh] md:h-[91vh] relative`}>
-                <div className={`${selectedScreenSize === 'web' ? 'max-w-full' : 'max-w-[400px]'} w-full flex-1 min-h-0 relative transition-all duration-300`}>
+        <div className='flex flex-col lg:flex-row w-full' style={{ flex: 1 }}>
+            {/* Main window chrome */}
+            <div
+                className="win-window flex flex-col"
+                style={{
+                    flex: 1,
+                    margin: 4,
+                    height: 'calc(100vh - 34px)',
+                    fontFamily: 'Tahoma, MS Sans Serif, Arial, sans-serif',
+                    fontSize: 11,
+                    minWidth: 0,
+                }}
+            >
+                {/* Title bar */}
+                <div className="win-titlebar" style={{ flexShrink: 0 }}>
+                    <span style={{ fontSize: 12 }}>🌐</span>
+                    <span>Website Design Preview</span>
+                    <div style={{ flex: 1 }} />
+                    <button
+                        className="win-btn"
+                        style={{ minWidth: 16, width: 16, height: 14, padding: '0', fontSize: 9, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                        title="Minimize"
+                    >_</button>
+                    <button
+                        className="win-btn"
+                        style={{ minWidth: 16, width: 16, height: 14, padding: '0', fontSize: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', marginLeft: 2 }}
+                        title="Maximize"
+                    >□</button>
+                    <button
+                        className="win-btn"
+                        style={{ minWidth: 16, width: 16, height: 14, padding: '0', fontSize: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', marginLeft: 2, color: '#AA0000', fontWeight: 'bold' }}
+                        title="Close"
+                    >✕</button>
+                </div>
+
+                {/* Address bar */}
+                <div style={{ background: '#D4D0C8', padding: '2px 6px', display: 'flex', gap: 4, alignItems: 'center', borderBottom: '1px solid #808080', flexShrink: 0 }}>
+                    <span style={{ fontSize: 10, color: '#444' }}>Address:</span>
+                    <div className="win-sunken" style={{ flex: 1, padding: '1px 6px', background: '#FFFFFF', fontSize: 11, color: '#000080' }}>
+                        about:preview
+                    </div>
+                    <button className="win-btn" style={{ padding: '1px 8px', fontSize: 10 }}>Go</button>
+                </div>
+
+                {/* Preview area */}
+                <div
+                    className={`${selectedScreenSize === 'web' ? 'max-w-full' : 'max-w-[420px] mx-auto'} flex-1 min-h-0 transition-all duration-300 flex flex-col`}
+                    style={{ margin: 4 }}
+                >
                     {hasFiles ? (
-                        <div className="w-full h-full border rounded-xl shadow-sm overflow-hidden bg-white dark:bg-black">
+                        <div className="win-sunken" style={{ flex: 1, overflow: 'hidden', background: '#FFFFFF' }}>
                             {Object.keys(generatedCode).length === 1 && generatedCode["index.html"] ? (
                                 <iframe
                                     ref={iframeRef}
                                     title="Website Design Preview"
-                                    className="w-full h-full"
+                                    style={{ width: '100%', height: '100%', border: 'none' }}
                                 />
                             ) : (
                                 <Sandpack
@@ -195,18 +241,30 @@ function WebsiteDesign({ generatedCode }: Props) {
                             )}
                         </div>
                     ) : (
-                        <div className="w-full h-full border rounded-xl shadow-sm flex items-center justify-center text-gray-500 dark:text-gray-400 bg-white dark:bg-black">
-                            <span>Your Design Is Generating Soon...</span>
+                        <div className="win-sunken" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#FFFFFF', color: '#808080', gap: 8 }}>
+                            <div style={{ fontSize: 40 }}>🖥</div>
+                            <div style={{ fontSize: 12, fontWeight: 'bold', color: '#000080' }}>Ready to Build</div>
+                            <div style={{ fontSize: 11, color: '#808080' }}>Your website design will appear here.</div>
+                            <div style={{ fontSize: 10, color: '#A0A0A0', marginTop: 4, border: '1px solid #C0C0C0', padding: '4px 8px', background: '#F0F0F0' }}>
+                                Describe your website in the chat panel →
+                            </div>
                         </div>
                     )}
                 </div>
+
+                {/* Toolbar */}
                 <WebPageTools selectedScreenSize={selectedScreenSize}
                     setSelectedScreenSize={(v: string) => setSelectedScreenSize(v)}
                     generatedCode={generatedCode} />
+
+                {/* Status bar */}
+                <div style={{ padding: '2px 6px', fontSize: 10, color: '#444', borderTop: '1px solid #808080', background: '#D4D0C8', flexShrink: 0, display: 'flex', gap: 8 }}>
+                    <span style={{ flex: 1 }}>{hasFiles ? '✔ Design loaded' : 'Waiting for design...'}</span>
+                    <span>AI Web Generator v1.0</span>
+                </div>
             </div>
+
             {/* setting section */}
-            {/* @ts-ignore */}
-            {/* <ElementSettingSection selectedEl={selectedElement} clearSelection={() => setSelectedElement(null)} /> */}
             {selectedElement?.tagName == 'IMG' ?
                 // @ts-ignore
                 <ImageSettingSection selectedEl={selectedElement} /> :

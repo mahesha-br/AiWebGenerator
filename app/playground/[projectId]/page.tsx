@@ -209,15 +209,35 @@ function Playground() {
   }
 
   return (
-    <div>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100vh',
+        overflow: 'hidden',
+        background: '#008080',
+        fontFamily: 'Tahoma, MS Sans Serif, Arial, sans-serif',
+      }}
+    >
+      {/* Win2K Taskbar header */}
       <PlaygroundHeader />
-      <div className='flex flex-col md:flex-row w-full'>
+
+      {/* Desktop content area */}
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'row',
+          overflow: 'hidden',
+          padding: 2,
+          gap: 0,
+        }}
+      >
         {/* Chatarea section */}
         <ChatSection messages={messages ?? []} onSend={(input: string) => SendMessage(input)} />
 
         {/* website design section */}
         <WebsiteDesign generatedCode={generatedCode ? { "index.html": generatedCode } : {}} />
-
       </div>
     </div>
   )
